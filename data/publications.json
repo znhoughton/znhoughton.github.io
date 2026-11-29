@@ -69,6 +69,19 @@
     "venue_source": "override"
   },
   {
+    "title": "The effects of type and token frequency on generalization",
+    "year": "2026",
+    "authors": "Houghton, Z. N., Harmon, Z., & Kapatsinski, V. M.",
+    "url": "",
+    "citations": 0,
+    "venue": "",
+    "venue_kind": "other",
+    "status": null,
+    "doi": null,
+    "arxiv_id": null,
+    "venue_source": null
+  },
+  {
     "title": "The holistic storage of verb+ up phrases in text-based and audio-based language models",
     "year": "2026",
     "authors": "Houghton, Z. N., Zhou, Y., Pluth, D., Hosier, J., & Gurbani, V. K.",
@@ -182,7 +195,7 @@
     "year": "2024",
     "authors": "Bastos, A. P. M., Evenson, A., Wood, P. M., Houghton, Z. N., Naranjo, L., Smith, G. E., Cairo-Evans, A., Korpos, L., Terwilliger, J., Raghunath, S., Paul, C., Hou, H., et al.",
     "url": "https://doi.org/10.1371/journal.pone.0307189",
-    "citations": 14,
+    "citations": 15,
     "venue": "PLOS ONE",
     "venue_kind": "journal",
     "status": "published",
@@ -196,7 +209,7 @@
     "year": "2024",
     "authors": "Bastos, A. P. M., Houghton, Z. N., Naranjo, L., & Rossano, F.",
     "url": "https://doi.org/10.1038/s41598-024-79517-6",
-    "citations": 12,
+    "citations": 14,
     "venue": "Scientific Reports",
     "venue_kind": "journal",
     "status": "published",
@@ -271,19 +284,6 @@
     "doi": null,
     "arxiv_id": null,
     "venue_source": "override"
-  },
-  {
-    "title": "The effects of type and token frequency on generalization",
-    "year": "",
-    "authors": "Houghton, Z. N., Harmon, Z., & Kapatsinski, V. M.",
-    "url": "",
-    "citations": 0,
-    "venue": "",
-    "venue_kind": "other",
-    "status": null,
-    "doi": null,
-    "arxiv_id": null,
-    "venue_source": null
   },
   {
     "title": "Type and token frequency effects in productivity and semantic extension",
