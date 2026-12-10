@@ -168,6 +168,7 @@ var CHOMSKY_QUOTES = [
   },
 ];
 var typedBuf = '';
+var chomskyIdx = 0;
 
 document.addEventListener('keypress', function (e) {
   var tag = document.activeElement && document.activeElement.tagName;
@@ -220,104 +221,3 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-// ── 4. ZNH Logo — click 5× ───────────────────────────────────
-var ZNH_MSGS = [
-  '🔍 <strong>One.</strong> Curious.',
-  '🔍 <strong>Two.</strong> Persistent.',
-  '🔍 <strong>Three.</strong> You\'re going to find it, aren\'t you.',
-  '🔍 <strong>Four.</strong> Almost…',
-  '🎉 <strong>You found it.</strong><br>' +
-    '<span style="color:#9490a8;font-size:12px">' +
-    'ZNH = Zachary <em>Nicholas</em> Houghton.<br>' +
-    'Now you know.<br><br>' +
-    '<span style="color:#5c5870;font-size:11px">ps: have you tried /secret?</span>' +
-    '</span>',
-];
-var znhClicks = 0;
-var znhResetTimer = null;
-
-document.addEventListener('DOMContentLoaded', function () {
-
-  // ZNH logo clicks
-  var logo = document.querySelector('.nav-logo');
-  if (logo) {
-    logo.addEventListener('click', function (e) {
-      e.preventDefault();
-      znhClicks = Math.min(znhClicks + 1, ZNH_MSGS.length);
-      clearTimeout(znhResetTimer);
-      showToast(ZNH_MSGS[znhClicks - 1], 4000);
-      if (znhClicks >= ZNH_MSGS.length) {
-        znhResetTimer = setTimeout(function () { znhClicks = 0; }, 20000);
-      }
-    });
-  }
-
-  // ── 5. Headshot clicks — speech bubbles ──────────────────
-  var headshot = document.getElementById('ee-headshot');
-  if (headshot) {
-    var HEADSHOT_MSGS = [
-      '/ˈzækəɹi/ — though /ˈzæk/ is preferred.',
-      'ə schwa a day keeps the prescriptivists away.',
-      'frequency effects are real.',
-      'please cite your sources.',
-      'error-driven learning in action.',
-      'ok you can stop now.',
-      'i mean it.',
-      '…/ə/.',
-      '(╯°□°）╯︵ ┻━┻',
-    ];
-    var hsClicks = 0;
-    headshot.style.cursor = 'pointer';
-    headshot.addEventListener('click', function () {
-      var msg = HEADSHOT_MSGS[Math.min(hsClicks, HEADSHOT_MSGS.length - 1)];
-      showHeadshotBubble(msg, headshot, hsClicks);
-      hsClicks++;
-    });
-  }
-
-
-});
-
-// ── Headshot bubble helper ────────────────────────────────────
-function showHeadshotBubble(text, anchor, clickNum) {
-  var rect = anchor.getBoundingClientRect();
-  var bubble = document.createElement('div');
-  bubble.innerHTML = text;
-
-  // Stack bubbles upward, cycling every 4 clicks
-  var stackOffset = (clickNum % 4) * 40;
-  var topPos = Math.max(65, rect.top - 50 - stackOffset);
-  var leftPos = rect.left + 8;
-
-  Object.assign(bubble.style, {
-    position: 'fixed',
-    background: '#1a1a1f',
-    border: '1px solid rgba(124,110,247,0.5)',
-    color: '#f0eff5',
-    fontFamily: "'DotGothic16', monospace",
-    fontSize: '12px',
-    padding: '0.45rem 0.85rem',
-    borderRadius: '8px',
-    whiteSpace: 'nowrap',
-    zIndex: '9500',
-    pointerEvents: 'none',
-    opacity: '1',
-    transition: 'opacity 0.5s, transform 0.5s',
-    top: topPos + 'px',
-    left: leftPos + 'px',
-  });
-
-  document.body.appendChild(bubble);
-
-  // If bubble overflows right edge, nudge it left
-  var bRect = bubble.getBoundingClientRect();
-  if (bRect.right > window.innerWidth - 12) {
-    bubble.style.left = Math.max(10, window.innerWidth - bRect.width - 16) + 'px';
-  }
-
-  setTimeout(function () {
-    bubble.style.opacity = '0';
-    bubble.style.transform = 'translateY(-10px)';
-  }, 2300);
-  setTimeout(function () { bubble.remove(); }, 2900);
-}
